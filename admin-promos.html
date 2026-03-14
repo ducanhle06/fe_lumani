@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Khuyến mãi - Admin Lumière Fashion</title>
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/admin.css" />
+  </head>
+  <body>
+    <div class="admin-layout">
+      <aside class="admin-sidebar" id="admin-sidebar">
+        <div class="sidebar-logo">
+          <a href="admin.html">
+            <img
+              src="assets/images/logo-lumina.png"
+              alt="Lumina Fashion Admin"
+            /> </a
+          ><small>Quản trị cửa hàng thời trang</small>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="nav-section">Tổng quan</div>
+          <a href="admin.html"><span class="nav-icon">📊</span> Dashboard</a>
+          <div class="nav-section">Danh mục</div>
+          <a href="admin-categories.html"
+            ><span class="nav-icon">📁</span> Danh mục</a
+          >
+          <a href="admin-products.html"
+            ><span class="nav-icon">📦</span> Sản phẩm</a
+          >
+          <a href="admin-skus.html"
+            ><span class="nav-icon">🏷</span> Phiên bản SKU</a
+          >
+          <div class="nav-section">Kinh doanh</div>
+          <a href="admin-orders.html"
+            ><span class="nav-icon">🛒</span> Đơn hàng</a
+          >
+          <a href="admin-promos.html" class="active"
+            ><span class="nav-icon">🎟️</span> Khuyến mãi</a
+          >
+          <div class="nav-section">Hành động</div>
+          <a href="index.html"
+            ><span class="nav-icon">🌐</span> Xem trang web</a
+          >
+        </nav>
+        <div class="sidebar-footer">Lumière Fashion Admin v1.0</div>
+      </aside>
+      <div class="admin-main">
+        <header class="admin-topbar">
+          <button class="btn-sidebar-toggle" id="sidebar-toggle">☰</button>
+          <div class="topbar-title">🎟️ Quản lý Khuyến mãi</div>
+          <div class="topbar-right">
+            <div class="admin-user">
+              <div class="admin-avatar">A</div>
+              Admin
+            </div>
+          </div>
+        </header>
+        <div class="admin-content">
+          <div class="page-header">
+            <h2>🎟️ Mã khuyến mãi</h2>
+            <button class="btn btn-primary" id="btn-add-promo">
+              + Thêm mã
+            </button>
+          </div>
+          <div class="filter-bar">
+            <input
+              type="text"
+              class="filter-input"
+              id="filter-search"
+              placeholder="🔍 Tìm mã, tên..."
+            />
+            <select class="filter-select" id="filter-status">
+              <option value="">Tất cả trạng thái</option>
+              <option value="HOAT_DONG">Hoạt động</option>
+              <option value="KHONG_HOAT_DONG">Ngừng hoạt động</option>
+            </select>
+            <span class="filter-count" id="filter-count"></span>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mã code</th>
+                  <th>Tên chương trình</th>
+                  <th>Loại / Giá trị</th>
+                  <th>Đơn tối thiểu</th>
+                  <th>Đã dùng / SL</th>
+                  <th>Hết hạn</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="promos-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Thêm/Sửa -->
+    <div class="modal-overlay hidden" id="promo-modal">
+      <div class="modal" style="max-width: 560px">
+        <div class="modal-header">
+          <h3 id="modal-title">Thêm mã khuyến mãi</h3>
+          <button class="btn-close-modal" id="btn-close-modal">✕</button>
+        </div>
+        <form id="promo-form">
+          <div class="modal-body">
+            <div
+              style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem"
+            >
+              <div class="form-group">
+                <label class="form-label"
+                  >Mã code <span class="required">*</span></label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="inp-code"
+                  placeholder="VD: SALE50"
+                  style="text-transform: uppercase"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label"
+                  >Loại giảm <span class="required">*</span></label
+                >
+                <select class="form-control" id="inp-loai">
+                  <option value="PHAN_TRAM">Giảm %</option>
+                  <option value="CO_DINH">Giảm tiền cố định</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label"
+                >Tên chương trình <span class="required">*</span></label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="inp-ten"
+                placeholder="VD: Giảm 10% toàn đơn hàng"
+                required
+              />
+            </div>
+            <div
+              style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem"
+            >
+              <div class="form-group">
+                <label class="form-label" id="lbl-gia-tri"
+                  >Giá trị giảm (%) <span class="required">*</span></label
+                >
+                <input
+                  type="number"
+                  class="form-control"
+                  id="inp-gia-tri"
+                  min="0"
+                  placeholder="10"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Giảm tối đa (đ)</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="inp-toi-da"
+                  min="0"
+                  placeholder="300000"
+                />
+              </div>
+            </div>
+            <div
+              style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem"
+            >
+              <div class="form-group">
+                <label class="form-label">Đơn hàng tối thiểu (đ)</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="inp-toi-thieu"
+                  min="0"
+                  placeholder="0"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label"
+                  >Số lượng mã <span class="required">*</span></label
+                >
+                <input
+                  type="number"
+                  class="form-control"
+                  id="inp-so-luong"
+                  min="1"
+                  placeholder="100"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label"
+                >Ngày hết hạn <span class="required">*</span></label
+              >
+              <input
+                type="date"
+                class="form-control"
+                id="inp-het-han"
+                required
+              />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" id="btn-cancel">
+              Hủy
+            </button>
+            <button type="submit" class="btn btn-primary">💾 Lưu</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="assets/js/data/mock-database.js"></script>
+    <script src="assets/js/data/seed.js"></script>
+    <script src="assets/js/utils/storage.js"></script>
+    <script src="assets/js/utils/formatter.js"></script>
+    <script src="assets/js/utils/validator.js"></script>
+    <script src="assets/js/services/category.service.js"></script>
+    <script src="assets/js/services/product.service.js"></script>
+    <script src="assets/js/services/sku.service.js"></script>
+    <script src="assets/js/services/cart.service.js"></script>
+    <script src="assets/js/services/order.service.js"></script>
+    <script src="assets/js/services/payment.service.js"></script>
+    <script src="assets/js/services/promo.service.js"></script>
+    <script src="assets/js/services/admin.service.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/pages/admin-promos.js"></script>
+    <script>
+      document
+        .getElementById("sidebar-toggle")
+        .addEventListener("click", () =>
+          document.getElementById("admin-sidebar").classList.toggle("open")
+        );
+    </script>
+  </body>
+</html>

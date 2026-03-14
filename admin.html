@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Admin Lumière Fashion</title>
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/admin.css" />
+  </head>
+  <body>
+    <div class="admin-layout">
+      <!-- Sidebar -->
+      <aside class="admin-sidebar" id="admin-sidebar">
+        <div class="sidebar-logo">
+          <a href="admin.html">
+            <img
+              src="assets/images/logo-lumina.png"
+              alt="Lumina Fashion Admin"
+            />
+          </a>
+          <small>Quản trị cửa hàng thời trang</small>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="nav-section">Tổng quan</div>
+          <a href="admin.html" class="active"
+            ><span class="nav-icon">📊</span> Dashboard</a
+          >
+          <div class="nav-section">Danh mục</div>
+          <a href="admin-categories.html"
+            ><span class="nav-icon">📁</span> Danh mục</a
+          >
+          <a href="admin-products.html"
+            ><span class="nav-icon">📦</span> Sản phẩm</a
+          >
+          <a href="admin-skus.html"
+            ><span class="nav-icon">🏷</span> Phiên bản SKU</a
+          >
+          <div class="nav-section">Kinh doanh</div>
+          <a href="admin-orders.html"
+            ><span class="nav-icon">🛒</span> Đơn hàng</a
+          >
+          <a href="admin-promos.html"
+            ><span class="nav-icon">🎟️</span> Khuyến mãi</a
+          >
+          <div class="nav-section">Hành động</div>
+          <a href="index.html"
+            ><span class="nav-icon">🌐</span> Xem trang web</a
+          >
+        </nav>
+        <div class="sidebar-footer">Lumière Fashion Admin v1.0</div>
+      </aside>
+
+      <!-- Main -->
+      <div class="admin-main">
+        <header class="admin-topbar">
+          <button class="btn-sidebar-toggle" id="sidebar-toggle">☰</button>
+          <div class="topbar-title">📊 Dashboard</div>
+          <div class="topbar-right">
+            <div class="admin-user">
+              <div class="admin-avatar">A</div>
+              Admin
+            </div>
+          </div>
+        </header>
+        <div class="admin-content">
+          <!-- Stats Grid -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon blue">📦</div>
+              <div class="stat-info">
+                <div class="stat-value" id="stat-products">—</div>
+                <div class="stat-label">Sản phẩm</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon green">🛒</div>
+              <div class="stat-info">
+                <div class="stat-value" id="stat-orders">—</div>
+                <div class="stat-label">Đơn hàng</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon yellow">💰</div>
+              <div class="stat-info">
+                <div class="stat-value" id="stat-revenue">—</div>
+                <div class="stat-label">Doanh thu</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon red">⚠️</div>
+              <div class="stat-info">
+                <div class="stat-value" id="stat-low-stock">—</div>
+                <div class="stat-label">Sắp hết hàng</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon purple">📁</div>
+              <div class="stat-info">
+                <div class="stat-value" id="stat-categories">—</div>
+                <div class="stat-label">Danh mục</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Order Status Summary -->
+          <div class="stats-grid" style="margin-bottom: 1.5rem">
+            <div class="stat-card">
+              <div class="stat-icon yellow">⏳</div>
+              <div class="stat-info">
+                <div class="stat-value" id="stat-pending">—</div>
+                <div class="stat-label">Chờ xử lý</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon blue">🚚</div>
+              <div class="stat-info">
+                <div class="stat-value" id="stat-shipping">—</div>
+                <div class="stat-label">Đang giao</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon green">✅</div>
+              <div class="stat-info">
+                <div class="stat-value" id="stat-done">—</div>
+                <div class="stat-label">Hoàn thành</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon red">❌</div>
+              <div class="stat-info">
+                <div class="stat-value" id="stat-cancelled">—</div>
+                <div class="stat-label">Đã hủy</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <!-- Recent orders -->
+            <div class="widget">
+              <h3>
+                🕐 Đơn hàng gần đây
+                <a href="admin-orders.html" class="widget-action"
+                  >Xem tất cả →</a
+                >
+              </h3>
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Mã DH</th>
+                      <th>Khách hàng</th>
+                      <th>Ngày đặt</th>
+                      <th>Trạng thái</th>
+                      <th>Tổng tiền</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-orders-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <!-- Low stock -->
+            <div class="widget">
+              <h3>
+                ⚠️ Hàng sắp hết
+                <a href="admin-skus.html" class="widget-action">Quản lý →</a>
+              </h3>
+              <div id="low-stock-list"></div>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="widget" style="margin-top: 1rem">
+            <h3>⚡ Thao tác nhanh</h3>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap">
+              <a href="admin-products.html" class="btn btn-primary"
+                >+ Thêm sản phẩm</a
+              >
+              <a href="admin-categories.html" class="btn btn-outline"
+                >+ Thêm danh mục</a
+              >
+              <a href="admin-skus.html" class="btn btn-outline">+ Thêm SKU</a>
+              <a href="admin-orders.html" class="btn btn-secondary"
+                >Quản lý đơn hàng</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/js/data/mock-database.js"></script>
+    <script src="assets/js/data/seed.js"></script>
+    <script src="assets/js/utils/storage.js"></script>
+    <script src="assets/js/utils/formatter.js"></script>
+    <script src="assets/js/utils/validator.js"></script>
+    <script src="assets/js/services/category.service.js"></script>
+    <script src="assets/js/services/product.service.js"></script>
+    <script src="assets/js/services/sku.service.js"></script>
+    <script src="assets/js/services/cart.service.js"></script>
+    <script src="assets/js/services/order.service.js"></script>
+    <script src="assets/js/services/payment.service.js"></script>
+    <script src="assets/js/services/admin.service.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/pages/admin-dashboard.js"></script>
+    <script>
+      document
+        .getElementById("sidebar-toggle")
+        .addEventListener("click", () => {
+          document.getElementById("admin-sidebar").classList.toggle("open");
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thanh toán - Lumière Fashion</title>
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/checkout.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/auth.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo">
+          <img src="assets/images/logo-lumina.png" alt="Lumina Fashion" />
+        </a>
+        <nav class="header-nav">
+          <a href="cart.html" class="nav-icon-btn"
+            ><span class="icon"><i class="fa-solid fa-cart-shopping"></i></span
+            ><span class="cart-badge" style="display: none">0</span
+            ><span>Giỏ hàng</span></a
+          >
+          <div id="user-nav"></div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-wrapper">
+      <div class="container">
+        <!-- Steps -->
+        <div class="checkout-steps" id="checkout-steps-wrap">
+          <div class="step done">
+            <div class="step-num">✓</div>
+            <span class="step-label">Giỏ hàng</span>
+          </div>
+          <div class="step-divider"></div>
+          <div class="step active">
+            <div class="step-num">2</div>
+            <span class="step-label">Thông tin</span>
+          </div>
+          <div class="step-divider"></div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <span class="step-label">Hoàn tất</span>
+          </div>
+        </div>
+
+        <div class="checkout-layout" id="checkout-main">
+          <!-- Left: Form -->
+          <div>
+            <form id="checkout-form">
+              <!-- Shipping -->
+              <div class="checkout-card">
+                <h3><span class="icon">📦</span> Thông tin giao hàng</h3>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label"
+                      >Họ và tên <span class="required">*</span></label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="inp-name"
+                      placeholder="Nguyễn Văn A"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label"
+                      >Số điện thoại <span class="required">*</span></label
+                    >
+                    <input
+                      type="tel"
+                      class="form-control"
+                      id="inp-phone"
+                      placeholder="0912345678"
+                    />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label"
+                    >Địa chỉ giao hàng <span class="required">*</span></label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="inp-address"
+                    placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Ghi chú</label>
+                  <textarea
+                    class="form-control"
+                    id="inp-note"
+                    placeholder="Ghi chú thêm cho đơn hàng..."
+                  ></textarea>
+                </div>
+              </div>
+
+              <!-- Payment -->
+              <div class="checkout-card">
+                <h3><span class="icon">💳</span> Phương thức thanh toán</h3>
+                <div class="payment-methods">
+                  <label class="payment-option" data-method="COD">
+                    <input type="radio" name="payment" value="COD" checked />
+                    <span class="pm-icon">🏠</span>
+                    <div class="pm-info">
+                      <strong>Thanh toán khi nhận hàng (COD)</strong
+                      ><small>Trả tiền mặt khi nhận được hàng</small>
+                    </div>
+                  </label>
+                  <label class="payment-option" data-method="BANK">
+                    <input type="radio" name="payment" value="BANK" />
+                    <span class="pm-icon">🏦</span>
+                    <div class="pm-info">
+                      <strong>Chuyển khoản ngân hàng</strong
+                      ><small>Vietcombank · MB Bank · Techcombank</small>
+                    </div>
+                  </label>
+                  <label class="payment-option" data-method="MOMO">
+                    <input type="radio" name="payment" value="MOMO" />
+                    <span class="pm-icon">📱</span>
+                    <div class="pm-info">
+                      <strong>Ví MoMo</strong
+                      ><small>Thanh toán nhanh qua ứng dụng MoMo</small>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Promo Code -->
+              <div class="checkout-card">
+                <h3><span class="icon">🎟️</span> Mã khuyến mãi</h3>
+                <div class="promo-input-wrap">
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="inp-promo"
+                    placeholder="Nhập mã (VD: LUMIERE10)"
+                    style="text-transform: uppercase"
+                  />
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    id="btn-apply-promo"
+                  >
+                    Áp dụng
+                  </button>
+                </div>
+                <div id="promo-result"></div>
+                <div
+                  style="
+                    margin-top: 0.6rem;
+                    font-size: 0.78rem;
+                    color: var(--secondary);
+                  "
+                >
+                  Mã có sẵn: <strong>LUMIERE10</strong> ·
+                  <strong>FREESHIP50</strong> · <strong>NEWSEASON15</strong>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-block">
+                ✅ Đặt hàng ngay
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Order Review -->
+          <div>
+            <div class="order-review">
+              <h3>🧾 Đơn hàng của bạn</h3>
+              <div class="review-items" id="review-items"></div>
+              <div class="summary-row">
+                <span>Tạm tính</span><span id="rev-subtotal">—</span>
+              </div>
+              <div class="summary-row">
+                <span>Vận chuyển</span><span id="rev-shipping">—</span>
+              </div>
+              <div
+                class="summary-row"
+                id="rev-discount-row"
+                style="display: none; color: #15803d"
+              >
+                <span>🎟️ Giảm giá</span><span id="rev-discount">—</span>
+              </div>
+              <div class="summary-row total">
+                <span>Tổng cộng</span><span id="rev-total">—</span>
+              </div>
+              <div
+                style="
+                  font-size: 0.78rem;
+                  color: var(--secondary);
+                  margin-top: 0.75rem;
+                  text-align: center;
+                "
+              >
+                🔒 Thông tin của bạn được bảo mật tuyệt đối
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="assets/js/data/mock-database.js"></script>
+    <script src="assets/js/data/seed.js"></script>
+    <script src="assets/js/utils/storage.js"></script>
+    <script src="assets/js/utils/formatter.js"></script>
+    <script src="assets/js/utils/validator.js"></script>
+    <script src="assets/js/services/category.service.js"></script>
+    <script src="assets/js/services/product.service.js"></script>
+    <script src="assets/js/services/sku.service.js"></script>
+    <script src="assets/js/services/cart.service.js"></script>
+    <script src="assets/js/services/order.service.js"></script>
+    <script src="assets/js/services/payment.service.js"></script>
+    <script src="assets/js/services/admin.service.js"></script>
+    <script src="assets/js/services/auth.service.js"></script>
+    <script src="assets/js/services/promo.service.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/pages/checkout.js"></script>
+  </body>
+</html>

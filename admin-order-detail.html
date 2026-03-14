@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chi tiết đơn hàng - Admin Lumière Fashion</title>
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/admin.css" />
+    <link rel="stylesheet" href="assets/css/checkout.css" />
+  </head>
+  <body>
+    <div class="admin-layout">
+      <aside class="admin-sidebar" id="admin-sidebar">
+        <div class="sidebar-logo">
+          <a href="admin.html">
+            <img
+              src="assets/images/logo-lumina.png"
+              alt="Lumina Fashion Admin"
+            /> </a
+          ><small>Quản trị cửa hàng thời trang</small>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="nav-section">Tổng quan</div>
+          <a href="admin.html"><span class="nav-icon">📊</span> Dashboard</a>
+          <div class="nav-section">Danh mục</div>
+          <a href="admin-categories.html"
+            ><span class="nav-icon">📁</span> Danh mục</a
+          >
+          <a href="admin-products.html"
+            ><span class="nav-icon">📦</span> Sản phẩm</a
+          >
+          <a href="admin-skus.html"
+            ><span class="nav-icon">🏷</span> Phiên bản SKU</a
+          >
+          <div class="nav-section">Kinh doanh</div>
+          <a href="admin-orders.html" class="active"
+            ><span class="nav-icon">🛒</span> Đơn hàng</a
+          >
+          <a href="admin-promos.html"
+            ><span class="nav-icon">🎟️</span> Khuyến mãi</a
+          >
+          <div class="nav-section">Hành động</div>
+          <a href="index.html"
+            ><span class="nav-icon">🌐</span> Xem trang web</a
+          >
+        </nav>
+        <div class="sidebar-footer">Lumière Fashion Admin v1.0</div>
+      </aside>
+      <div class="admin-main">
+        <header class="admin-topbar">
+          <button class="btn-sidebar-toggle" id="sidebar-toggle">☰</button>
+          <div class="topbar-title">
+            🧾 Chi tiết đơn hàng <span id="order-id-title"></span>
+          </div>
+          <div class="topbar-right">
+            <div class="admin-user">
+              <div class="admin-avatar">A</div>
+              Admin
+            </div>
+          </div>
+        </header>
+        <div class="admin-content">
+          <div class="page-header">
+            <div>
+              <a href="admin-orders.html" class="btn btn-secondary btn-sm"
+                >← Quay lại</a
+              >
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.75rem">
+              <span id="order-status-badge"></span>
+              <div id="status-actions" style="display: flex; gap: 0.5rem"></div>
+            </div>
+          </div>
+
+          <div id="order-detail-wrap">
+            <div class="order-detail-grid">
+              <!-- Left -->
+              <div style="display: flex; flex-direction: column; gap: 1rem">
+                <!-- Order Items -->
+                <div class="widget">
+                  <h3>📦 Sản phẩm đặt hàng</h3>
+                  <div id="order-items"></div>
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: flex-end;
+                      padding-top: 1rem;
+                      border-top: 1px solid var(--border);
+                      font-size: 1rem;
+                      font-weight: 700;
+                      color: var(--primary);
+                    "
+                  >
+                    Tổng cộng:
+                    <span id="order-total" style="margin-left: 0.5rem"></span>
+                  </div>
+                </div>
+                <!-- Order Info -->
+                <div class="widget">
+                  <h3>📋 Thông tin đơn hàng</h3>
+                  <div class="info-list" id="order-info"></div>
+                </div>
+              </div>
+              <!-- Right -->
+              <div>
+                <div class="widget">
+                  <h3>👤 Thông tin khách hàng</h3>
+                  <div class="info-list" id="customer-info"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/js/data/mock-database.js"></script>
+    <script src="assets/js/data/seed.js"></script>
+    <script src="assets/js/utils/storage.js"></script>
+    <script src="assets/js/utils/formatter.js"></script>
+    <script src="assets/js/utils/validator.js"></script>
+    <script src="assets/js/services/category.service.js"></script>
+    <script src="assets/js/services/product.service.js"></script>
+    <script src="assets/js/services/sku.service.js"></script>
+    <script src="assets/js/services/cart.service.js"></script>
+    <script src="assets/js/services/order.service.js"></script>
+    <script src="assets/js/services/payment.service.js"></script>
+    <script src="assets/js/services/admin.service.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/pages/admin-order-detail.js"></script>
+    <script>
+      document
+        .getElementById("sidebar-toggle")
+        .addEventListener("click", () =>
+          document.getElementById("admin-sidebar").classList.toggle("open")
+        );
+    </script>
+  </body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tài khoản của tôi - Lumière Fashion</title>
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/auth.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo">
+          <img src="assets/images/logo-lumina.png" alt="Lumina Fashion" />
+        </a>
+        <nav class="header-nav">
+          <a href="cart.html" class="nav-icon-btn">
+            <span class="icon"><i class="fa-solid fa-cart-shopping"></i></span>
+            <span class="cart-badge" style="display: none">0</span>
+            <span>Giỏ hàng</span>
+          </a>
+          <div id="user-nav"></div>
+        </nav>
+      </div>
+    </header>
+    <nav class="cat-nav">
+      <div class="container cat-nav-inner" id="cat-nav-list"></div>
+    </nav>
+
+    <main class="page-wrapper">
+      <div class="container">
+        <div class="profile-layout">
+          <!-- Sidebar -->
+          <aside class="profile-sidebar">
+            <div class="profile-avatar" id="profile-avatar">U</div>
+            <div class="profile-name" id="profile-name">—</div>
+            <div class="profile-email" id="profile-email">—</div>
+            <div class="profile-role">
+              <span class="badge badge-primary" id="profile-role">USER</span>
+            </div>
+            <nav class="profile-nav">
+              <a href="#" class="active" data-section="info"
+                >👤 Thông tin cá nhân</a
+              >
+              <a href="#" data-section="password">🔒 Đổi mật khẩu</a>
+              <a href="#" data-section="orders">📦 Lịch sử đơn hàng</a>
+            </nav>
+          </aside>
+
+          <!-- Content -->
+          <div class="profile-content">
+            <!-- Section: Thông tin cá nhân -->
+            <section class="profile-section" id="section-info">
+              <div class="profile-section-title">👤 Thông tin cá nhân</div>
+              <form id="form-profile" novalidate>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label"
+                      >Họ và tên <span class="required">*</span></label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="prf-name"
+                      placeholder="Nguyễn Văn A"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="prf-email"
+                      disabled
+                    />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Số điện thoại</label>
+                    <input
+                      type="tel"
+                      class="form-control"
+                      id="prf-phone"
+                      placeholder="0912345678"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Địa chỉ giao hàng</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="prf-address"
+                      placeholder="Số nhà, đường, quận, tỉnh/thành"
+                    />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  💾 Lưu thông tin
+                </button>
+              </form>
+            </section>
+
+            <!-- Section: Đổi mật khẩu -->
+            <section
+              class="profile-section"
+              id="section-password"
+              style="display: none"
+            >
+              <div class="profile-section-title">🔒 Đổi mật khẩu</div>
+              <form id="form-password" novalidate style="max-width: 420px">
+                <div class="form-group">
+                  <label class="form-label"
+                    >Mật khẩu hiện tại <span class="required">*</span></label
+                  >
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="pwd-current"
+                    placeholder="Nhập mật khẩu hiện tại"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label"
+                    >Mật khẩu mới <span class="required">*</span></label
+                  >
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="pwd-new"
+                    placeholder="Tối thiểu 6 ký tự"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label"
+                    >Xác nhận mật khẩu mới
+                    <span class="required">*</span></label
+                  >
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="pwd-confirm"
+                    placeholder="Nhập lại mật khẩu mới"
+                  />
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  🔑 Đổi mật khẩu
+                </button>
+              </form>
+            </section>
+
+            <!-- Section: Lịch sử đơn hàng -->
+            <section
+              class="profile-section"
+              id="section-orders"
+              style="display: none"
+            >
+              <div class="profile-section-title">📦 Lịch sử đơn hàng</div>
+              <div id="order-history-list">
+                <div class="loading"><div class="spinner"></div></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="assets/js/data/mock-database.js"></script>
+    <script src="assets/js/data/seed.js"></script>
+    <script src="assets/js/utils/storage.js"></script>
+    <script src="assets/js/utils/formatter.js"></script>
+    <script src="assets/js/utils/validator.js"></script>
+    <script src="assets/js/services/category.service.js"></script>
+    <script src="assets/js/services/product.service.js"></script>
+    <script src="assets/js/services/sku.service.js"></script>
+    <script src="assets/js/services/cart.service.js"></script>
+    <script src="assets/js/services/order.service.js"></script>
+    <script src="assets/js/services/payment.service.js"></script>
+    <script src="assets/js/services/admin.service.js"></script>
+    <script src="assets/js/services/auth.service.js"></script>
+    <script src="assets/js/services/promo.service.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/pages/profile.js"></script>
+  </body>
+</html>
